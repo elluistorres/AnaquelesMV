@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\of_usuario;
+use Illuminate\Support\Facades\DB;
+
+class TestController extends Controller
+{
+    public function testConnection()
+    {
+        try {
+            $usuarios = of_usuario::take(10)->get();
+            return view('prueba', compact('usuarios'));
+
+        } catch (\Exception $e) {
+            return "Error de conexión: " . $e->getMessage();
+        }
+    }
+
+    public function mostrarCotizacion()
+    {
+        $cotizaciones = DB::table('##ANAQUELESMV')->get();
+        return view('cotizacion', ['cotizaciones' => $cotizaciones]);
+    }
+}
