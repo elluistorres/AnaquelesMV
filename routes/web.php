@@ -17,8 +17,6 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/prueba', 'HomeController@pruebaf')->name('prueba1');
-
 Route::get('/home', 'HomeController@DatosHome')->name('home');
 
 Route::get('/test-connection', 'TestController@testConnection');
