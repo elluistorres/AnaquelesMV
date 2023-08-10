@@ -24,4 +24,7 @@ class TestController extends Controller
         $cotizaciones = DB::table('##ANAQUELESMV')->get();
         return view('cotizacion', ['cotizaciones' => $cotizaciones]);
     }
+    public function inicio() {
+        return view('anaqueles');
+    }
 }
