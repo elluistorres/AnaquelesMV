@@ -21,7 +21,10 @@ class TestController extends Controller
 
     public function mostrarCotizacion()
     {
-        $cotizaciones = DB::table('##ANAQUELESMV')->get();
+        $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->get();
         return view('cotizacion', ['cotizaciones' => $cotizaciones]);
+    }
+    public function inicio() {
+        return view('anaqueles');
     }
 }
