@@ -19,7 +19,10 @@ Auth::routes();
 
 Route::get('/test-connection', 'TestController@testConnection');
 Route::get('/home', 'HomeController@DatosHome')->name('home');
+/*Route::get('/cotizacion', 'TestController@mostrarCotizacion');*/
+Route::get('/cd', 'mapacontroller@mapa')->name('cd');
+Route::get('/mapa', 'mapacontroller@index');
+/*Route::get('/id/{anaquel}', 'mapacontroller@mostrarDato')->name('data');*/
+Route::get('/id/{anaquel}', 'TestController@mostrarCotizacion')->name('data');
 
-Route::get('/cotizacion', 'TestController@mostrarCotizacion');
-Route::get('/mapa', 'TestController@inicio');
-Route::get('/xd', 'mapacontroller@mostraranaquel');
+

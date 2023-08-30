@@ -8,8 +8,6 @@ class anaquelesmodel extends Model
 {
     protected $table = 'ANAQMAP';
   
-
-
     protected $fillable = [
         'id',
         'anaquel',

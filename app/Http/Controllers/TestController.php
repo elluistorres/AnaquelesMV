@@ -18,13 +18,26 @@ class TestController extends Controller
             return "Error de conexión: " . $e->getMessage();
         }
     }
+    
+    public function mostrarCotizacion($anaquel)
+{
+    $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->where('LOCALIZ', $anaquel)->get();
+    return view('cotizacion', ['cotizaciones' => $cotizaciones]);
+}
 
-    public function mostrarCotizacion()
-    {
-        $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->get();
-        return view('cotizacion', ['cotizaciones' => $cotizaciones]);
-    }
+    
+    
+    
+    
+    
+    
+    
     public function inicio() {
         return view('anaqueles');
+    }
+    public function mostrarmapa()
+    {
+        $cotizaciones = DB::table('dbo.OF_USUARIO')->get();
+        return view('tablamap', ['cotizaciones' => $cotizaciones]);
     }
 }
