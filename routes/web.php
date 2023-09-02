@@ -24,5 +24,7 @@ Route::get('/cd', 'mapacontroller@mapa')->name('cd');
 Route::get('/mapa', 'mapacontroller@index');
 /*Route::get('/id/{anaquel}', 'mapacontroller@mostrarDato')->name('data');*/
 Route::get('/id/{anaquel}', 'TestController@mostrarCotizacion')->name('data');
+Route::get('/prueba', 'TestController@abrirModal')->name('prueba');
+
 
 

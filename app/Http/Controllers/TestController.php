@@ -8,36 +8,19 @@ use Illuminate\Support\Facades\DB;
 
 class TestController extends Controller
 {
-    public function testConnection()
-    {
-        try {
-            $usuarios = of_usuario::take(10)->get();
-            return view('prueba', compact('usuarios'));
-
-        } catch (\Exception $e) {
-            return "Error de conexión: " . $e->getMessage();
-        }
-    }
     
+
     public function mostrarCotizacion($anaquel)
 {
     $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->where('LOCALIZ', $anaquel)->get();
     return view('cotizacion', ['cotizaciones' => $cotizaciones]);
 }
-
-    
-    
-    
-    
-    
-    
-    
     public function inicio() {
         return view('anaqueles');
     }
-    public function mostrarmapa()
+    
+    public function abrirModal()
     {
-        $cotizaciones = DB::table('dbo.OF_USUARIO')->get();
-        return view('tablamap', ['cotizaciones' => $cotizaciones]);
+        return view('prueba'); // Retorna la vista del modal
     }
 }

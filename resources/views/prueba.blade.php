@@ -1,34 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Prueba de Vista</title>
-</head>
-<body>
-    <div class="container">
-        <div class="row">
-            <div class="col">
-                <h2>Datos de los Usuarios</h2>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Usuario</th>
-                            <!-- Agrega aquí las demás columnas que quieras mostrar -->
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($usuarios as $usuario)
-                            <tr>
-                                <td>{{ $usuario->idUsuario }}</td>
-                                <td>{{ $usuario->usuario }}</td>
-                                <!-- Agrega aquí las demás columnas que quieras mostrar -->
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+
+  
+    <div class="modal fade" id="miModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Mensaje</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalMensaje">hola perro</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
             </div>
         </div>
     </div>
-</body>
-</html>
-

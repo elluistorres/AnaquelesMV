@@ -174,10 +174,7 @@ class mapacontroller extends Controller
     }
 
 
-    public function mostrarDato($anaquel) {
-        $datosAnaquel = anaquelesmodel::where('anaquel', $anaquel)->firstOrFail();
-        return view('data', ['modelo' => $datosAnaquel]);
-    }
+   
 
     
     public function acabados()
