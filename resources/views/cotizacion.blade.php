@@ -20,7 +20,7 @@
     <table class="table table-bordered border-primary table-primary">
         <thead>
             <tr class="bg-primary">
-                <th>CODIGO</th>
+                <th>CÓDIGO</th>
                 <th>DESCRIPCIÓN</th>
                 <th>ANAQUEL</th>
                 <th>IMPORTE1</th>

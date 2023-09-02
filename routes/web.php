@@ -22,4 +22,4 @@ Route::get('/home', 'HomeController@DatosHome')->name('home');
 
 Route::get('/cotizacion', 'TestController@mostrarCotizacion');
 Route::get('/mapa', 'TestController@inicio');
-Route::get('/inicio', 'mapacontroller@mostraranaquel');
+Route::get('/xd', 'mapacontroller@mostraranaquel');

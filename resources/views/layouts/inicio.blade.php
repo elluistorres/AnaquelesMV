@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mapa</title>
+</head>
+<body>
 <div class="justify-content-center">
     <div class="col-6 text-center" style="position: relative;">
       <img src="{{ URL::asset('img/anaqueles.jpg') }}" alt="..." width="100%" height="auto">
@@ -20,3 +26,5 @@
       </svg>
     </div>
   </div>
+</body>
+</html>
