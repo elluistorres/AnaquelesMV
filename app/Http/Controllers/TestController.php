@@ -15,12 +15,6 @@ class TestController extends Controller
     $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->where('LOCALIZ', $anaquel)->get();
     return view('cotizacion', ['cotizaciones' => $cotizaciones]);
 }
-    public function inicio() {
-        return view('anaqueles');
-    }
-    
-    public function abrirModal()
-    {
-        return view('prueba'); // Retorna la vista del modal
-    }
+
+
 }
