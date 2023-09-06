@@ -51,6 +51,14 @@
            y="{{ $anaquel->posy }}"
           >{{ $anaquel->anaquel }}</tspan></text></a>
           @endforeach
+          <a href="acabados">
+          <polygon
+          id="_x31_60"
+          points="869,537,984,537,984,576,869,576" /><text
+          style="font-size:10.6667px;font-family:Arial;-inkscape-font-specification:Arial;fill:#ff0000">
+          <tspan
+            x="896.86487"
+            y="559.29559">ACABADOS</tspan></text></a>
           </svg>
         </div>
       </div>

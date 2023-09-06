@@ -28,7 +28,7 @@ Route::get('/prueba', 'TestController@abrirModal')->name('prueba');
 /*Route::get('/id/{anaquel}', 'mapacontroller@index')->name('masvendido');*/
 Route::get('/cotizacion/{anaquel}', 'TestController@mostrarCotizacion')->name('data');
 Route::get('/masvendido/{LOCALIZ}', 'mapacontroller@index')->name('masvendido');
-
+Route::get('/acabados', 'mapacontroller@acabados')->name('acabados');
 
 
 
