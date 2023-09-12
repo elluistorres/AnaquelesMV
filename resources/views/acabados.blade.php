@@ -24,8 +24,14 @@
         </div>
     </div>
 </div>
+<div class="tabla_explicacion_acabados">
+    <img src="{{ URL::asset('img/tabla_explicacion.jpg') }}" width="30%" height="auto">
+</div>
 
-<div class="justify-content-center">
+<h1 align="center">ANAQUELES MEGASERVICIO FERRETERO</h1>
+<H2 align="center">ACABADOS</H2>
+
+<div class="justify-content-center" class="mapa">
     <div class="col-6 text-center" style="position: relative;">
       <img src="{{ URL::asset('img/acabados.jpg') }}" alt="..." width="100%" height="auto">
       <svg width="100%" height="100%" viewBox="0 0 1080 1080" style="position: absolute; top: 0; left: 0;">
@@ -33,11 +39,11 @@
         @foreach ($datosacabados as $anaquel)
         <a href="#" data-toggle="modal" data-target="#miModal" data-ajax-url="{{ route('data', ['anaquel' => $anaquel->anaquel]) }}" class="abrir-modal">
      <polygon
-     id="{{ $anaquel->colorbase }}'"
+     class="item" id="{{ $anaquel->ABCANAQUEL }}" data-value="{{ $anaquel->ABCANAQUEL }}"
      title="{{ $anaquel->anaquel }}"
      points="{{ $anaquel->points }}" /><text
      xml:space="preserve"
-     style="font-size:9px;font-family:Arial;-inkscape-font-specification:Arial;fill:#ff0000"
+     style="font-size:9px;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000"
      transform="{{ $anaquel->transform}}"><tspan
        sodipodi:role="line"
        x="{{ $anaquel->posx }}"
@@ -88,4 +94,33 @@
      });
  });
      </script>
+     <script>
+        $(document).ready(function () {
+            // Obtén todos los elementos con el atributo data-value
+            $('[data-value]').each(function () {
+                // Obtén el valor del atributo data-value
+                var value = $(this).data('value');
+                
+                // Asigna el color de fondo según el valor
+                switch (value) {
+                    case 'AA':
+                        $(this).css('fill', '#44FC12');
+                        break;
+                    case 'A':
+                        $(this).css('fill', '#12CBFC');
+                        break;
+                    case 'B':
+                        $(this).css('fill', '#E2FC08');
+                        break;
+                    case 'C':
+                        $(this).css('fill', '#FC0000');
+                        break;
+                    default:
+                        // Color predeterminado en caso de que el valor no coincida con ninguno de los anteriores
+                        $(this).css('fill', '#CCCCCC');
+                        break;
+                }
+            });
+        });
+    </script>
 

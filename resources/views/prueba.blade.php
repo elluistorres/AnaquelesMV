@@ -1,20 +1,13 @@
+@foreach ($datos as $dato)
+    <!-- Mostrar los campos del modelo anaquelesmodel -->
+    <p>ID: {{ $dato->anaquel }}</p>
+    <p>color: {{ $dato->colorbase }}</p>
+    <p>puntos: {{ $dato->points }}</p>
+    <p>tranformacion: {{ $dato->transform }}</p>
+    <p>posx: {{ $dato->posx }}</p>
+    <p>posy: {{ $dato->posy }}</p>
+    <!-- Agrega aquí los otros campos del modelo anaquelesmodel que desees mostrar -->
 
-  
-    <div class="modal fade" id="miModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Mensaje</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <p id="modalMensaje">hola perro</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Mostrar el campo ABCANAQUEL del modelo anaquel8020 -->
+    <p>ABCANAQUEL: {{ $dato->ABCANAQUEL }}</p>
+@endforeach

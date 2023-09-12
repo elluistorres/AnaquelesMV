@@ -15,7 +15,7 @@ class anaquelesmodel extends Model
         'points', 
         'transform',
         'posx',
-        'posy',
+        'posy'
     ];
 }
 

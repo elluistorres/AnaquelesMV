@@ -1,3 +1,8 @@
+@foreach ($resultados as $cotizacion)
+@php
+            $valor = $cotizacion->LOCALIZ;
+        @endphp
+        @endforeach
 <!DOCTYPE html>
 <html>
 <head>
@@ -12,7 +17,7 @@
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 </head>
 <body>
-    <h1 align="center" >TOP 5 Productos Más Vendidos</h1>
+    <h1 align="center" >TOP 5 Productos Más Vendidos de: @php echo $valor; @endphp</h1>
     <table class="table">
         <thead>
             <tr class="bg-primary">
@@ -24,7 +29,7 @@
             @foreach ($resultados as $cotizacion)
                 <tr>
                     <td>{{ $cotizacion->B1_DESC }}</td>
-                    <td>{{ $cotizacion->Totalreal }}</td>
+                    <td>${{ number_format($cotizacion->Totalreal,2) }}</td>
                 </tr>
             @endforeach
         </tbody>

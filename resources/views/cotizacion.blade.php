@@ -28,10 +28,9 @@
     </button>
 
     <ul class="dropdown-menu" role="menu">
-        <li><a href="#">Ver Cotización detallada #1</a></li>
-        <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos mas vendidos #2</a></li>
-        <li><a href="#">Ver los productos menos vendidos #3</a></li>
-        <li><a href="#">Ver total vendido #4</a></li>
+        <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos mas vendidos #1</a></li>
+        <li><a href="#" data-ajax-url="{{ route('menosvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos menos vendidos #2</a></li>
+        <li><a href="#" data-ajax-url="{{ route('totalvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver total vendido #3</a></li>
     </ul>
 </div>
  <body> 
@@ -52,37 +51,47 @@
                     <td>{{ $cotizacion->B1_COD }}</td>
                     <td>{{ $cotizacion->B1_DESC }}</td>
                     <td>{{ $cotizacion->LOCALIZ }}</td>
-                    <td>{{ $cotizacion->Importe }}</td>
-                    <td>{{ $cotizacion->Importe2 }}</td>
-                    <td>{{ $cotizacion->Totalreal }}</td>
+                    <td>${{ number_format($cotizacion->Importe,2) }}</td>
+                    <td>${{ number_format($cotizacion->Importe2,2) }}</td>
+                    <td>${{ number_format($cotizacion->Totalreal,2) }}</td>
                 </tr>
             @endforeach
             
         </tbody>
     </table>
-    <script>
-        $(document).ready(function() {
-     $('.abrir-modal').click(function(e) {
-         e.preventDefault();
- 
-         // Obtiene la URL AJAX del atributo de datos
-         var url = $(this).data('ajax-url');
- 
-         // Realiza una solicitud AJAX GET para obtener el contenido
-         $.ajax({
-             url: url,
-             method: 'GET',
-             success: function(response) {
-                 // Inserta el contenido obtenido en el modal
-                 $('#miModal .modal-body').html(response);
-                 $('#miModal').modal('show');
-             },
-             error: function(error) {
-                 console.log(error);
-             }
-         });
-     });
- });
-     </script>
+   <!-- Agrega este script a tu página -->
+<script>
+    $(document).ready(function() {
+        $('.abrir-modal').click(function(e) {
+            e.preventDefault();
+
+            // Cierra cualquier modal abierto
+            $('.modal').modal('hide');
+
+            // Obtiene la URL AJAX del atributo de datos
+            var url = $(this).data('ajax-url');
+
+            // Realiza una solicitud AJAX GET para obtener el contenido
+            $.ajax({
+                url: url,
+                method: 'GET',
+                success: function(response) {
+                    // Inserta el contenido obtenido en el modal
+                    $('#miModal .modal-body').html(response);
+                    $('#miModal').modal('show');
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        });
+
+        // Detecta cuando se cierra un modal y muestra otro si es necesario
+        $('#miModal').on('hidden.bs.modal', function () {
+            // Aquí puedes mostrar otro modal si es necesario después de que se cierre este
+        });
+    });
+</script>
+
  </body>
 </html>
