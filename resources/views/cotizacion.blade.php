@@ -31,6 +31,7 @@
         <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos mas vendidos #1</a></li>
         <li><a href="#" data-ajax-url="{{ route('menosvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos menos vendidos #2</a></li>
         <li><a href="#" data-ajax-url="{{ route('totalvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver total vendido #3</a></li>
+        <li><a href="generapdf">Ver Relación 80/20</li>
     </ul>
 </div>
  <body> 
@@ -59,7 +60,7 @@
             
         </tbody>
     </table>
-   <!-- Agrega este script a tu página -->
+   <!-- Script que controla el modal -->
 <script>
     $(document).ready(function() {
         $('.abrir-modal').click(function(e) {

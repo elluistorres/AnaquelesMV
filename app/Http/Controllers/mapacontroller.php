@@ -10,7 +10,7 @@ class mapacontroller extends Controller
       /* ------------------MAPEO DE AUTOSERVICIO-------------------------*/
     public function mapa()
     {
-        $datosAnaquel = anaquelesmodel::join('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
+        $datosAnaquel = anaquelesmodel::leftjoin('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
         ->select('*')
         ->Wherein("ANAQMAP.anaquel",['A1-24-A',
         'A1-24-B',
@@ -180,7 +180,7 @@ class mapacontroller extends Controller
   /* ------------------MAPEO DE ACABADOS-------------------------*/
     public function acabados()
     {
-        $datosacabados = anaquelesmodel::join('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
+        $datosacabados = anaquelesmodel::leftjoin('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
         ->select('*')
         ->Wherein("ANAQMAP.anaquel",[
 'AA-78-A',
