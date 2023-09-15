@@ -4,27 +4,27 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\of_usuario;
+use App\anaqueles8020model;
 use Illuminate\Support\Facades\DB;
 
 class TestController extends Controller
 {
-    public function testConnection()
-    {
-        try {
-            $usuarios = of_usuario::take(10)->get();
-            return view('prueba', compact('usuarios'));
+    
 
-        } catch (\Exception $e) {
-            return "Error de conexión: " . $e->getMessage();
-        }
-    }
+    public function mostrarCotizacion($anaquel)
+{
+    $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->where('LOCALIZ', $anaquel)->get();
+    return view('cotizacion', ['cotizaciones' => $cotizaciones]);
+}
+public function pdf()
+{
+      // Recupera todos los registros de la tabla utilizando el modelo
+      $resultados = Anaqueles8020Model::all();
 
-    public function mostrarCotizacion()
-    {
-        $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->get();
-        return view('cotizacion', ['cotizaciones' => $cotizaciones]);
-    }
-    public function inicio() {
-        return view('anaqueles');
-    }
+      // Pasa los resultados a la vista
+      return view('genera_pdf', ['resultados' => $resultados]);
+}
+
+
+
 }
