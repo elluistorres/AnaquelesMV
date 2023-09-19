@@ -7,6 +7,7 @@
 <html>
 <head>
     <title>Productos Más Vendidos</title>
+    <link rel="stylesheet" href="/css/tablas.css">
     <link
     href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
     rel="stylesheet"
@@ -21,9 +22,10 @@
         <a href="#" data-ajax-url="{{ route('data', ['anaquel' => $valor]) }}" class="abrir-modal">Volver a Cotizacion</a>
     </button>
     <h1 align="center" >TOP 5 Productos Más Vendidos de: @php echo $valor; @endphp</h1>
+    <div id="tablacontainer">
     <table class="table">
         <thead>
-            <tr class="bg-primary">
+            <tr class="mas">
                 <th>Descripción</th>
                 <th>Total Vendido</th>
             </tr>
@@ -37,6 +39,7 @@
             @endforeach
         </tbody>
     </table>
+    </div>
          <!-- Script que controla el modal -->
 <script>
     $(document).ready(function() {

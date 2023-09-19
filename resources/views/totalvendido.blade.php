@@ -5,6 +5,7 @@
         @endforeach
 <head>
     <title>Productos Más Vendidos</title>
+    <link rel="stylesheet" href="/css/tablas.css">
     <link
     href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
     rel="stylesheet"
@@ -28,7 +29,7 @@
 
     <table class="table">
         <thead>
-            <tr class="bg-primary">
+            <tr class="total">
                 <th>Localización</th>
                 <th>Total Vendido</th>
             </tr>

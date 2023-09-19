@@ -18,11 +18,15 @@ class TestController extends Controller
 }
 public function pdf()
 {
-      // Recupera todos los registros de la tabla utilizando el modelo
-      $resultados = Anaqueles8020Model::all();
+    // Recupera todos los registros de la tabla utilizando el modelo
+    $resultados = Anaqueles8020Model::all();
 
-      // Pasa los resultados a la vista
-      return view('genera_pdf', ['resultados' => $resultados]);
+    // Consulta la suma total de la columna totalvenanaquel
+    $sumaTotal = Anaqueles8020Model::select(DB::raw('SUM(totalvenanaquel) as suma_totalvenanaquel'))
+        ->first();
+
+    // Pasa los resultados y la suma total a la vista
+    return view('genera_pdf', ['resultados' => $resultados, 'sumaTotal' => $sumaTotal->suma_totalvenanaquel]);
 }
 
 

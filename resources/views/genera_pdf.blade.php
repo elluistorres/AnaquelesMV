@@ -27,7 +27,7 @@
     <div class="contenedor-imagen">
         <img src="{{ URL::asset('img/megaservicio.png') }}" width="15%" height="auto">
     </div>    
-    <h1 align="center">Resultados de ANAQUELES 80/20</h1>
+    <h1 align="center">ANAQUELES 80/20</h1>
     <div class="contenedor">
     <table class="tabla">
         <thead>
@@ -51,6 +51,7 @@
             @endforeach
         </tbody>
     </table>
+    <p>Suma Total de todas la ventas de todos lo anaqueles: ${{ number_format($sumaTotal, 2) }}</p>
     </div>
 </body>
 </html>

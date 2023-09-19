@@ -8,6 +8,7 @@
 <html>
 <head>
     <title>Productos Menos vendidos</title>
+    <link rel="stylesheet" href="/css/tablas.css">
     <link
     href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
     rel="stylesheet"
@@ -25,7 +26,7 @@
     <h1 align="center" >TOP 5 Productos Menos Vendidos de: @php echo $valor; @endphp</h1>
     <table class="table">
         <thead>
-            <tr class="bg-primary">
+            <tr class="menos">
                 <th>Descripción</th>
                 <th>Total Vendido</th>
             </tr>
