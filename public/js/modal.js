@@ -1,9 +1,26 @@
-$(document).ready(function() {
-    $('.abrir-modal').click(function(e) {
-        e.preventDefault();
+      
+      //script Controla el modal
+      $(document).on('click', '.abrir-modal', function(e) {
+// Script para eliminar fondos de modal adicionales
+$('#miModal').on('hidden.bs.modal', function() {
+    $('.modal-backdrop').remove();
+});
+       // Escuchar el evento 'hidden.bs.modal' del modal
+$('#miModal').on('hidden.bs.modal', function () {
+    // Elimina el contenido del cuerpo del modal
+    $('#miModal .modal-body').empty();
+});
 
-        // Cierra cualquier modal abierto
-        $('.modal').modal('hide');
+// Evento click en el botón "Destruir Modal"
+$('#destruir-modal-btn').click(function() {
+    // Cierra el modal
+    $('#miModal').modal('hide');
+});
+   // Obtiene el modal actual
+        var modal = $('#miModal');
+
+        // Desvincula los eventos anteriores del modal
+        modal.off('show.bs.modal');
 
         // Obtiene la URL AJAX del atributo de datos
         var url = $(this).data('ajax-url');
@@ -14,21 +31,14 @@ $(document).ready(function() {
             method: 'GET',
             success: function(response) {
                 // Inserta el contenido obtenido en el modal
-                $('#miModal .modal-body').html(response);
-                $('#miModal').modal('show');
+                modal.find('.modal-body').html(response);
+                modal.modal('show');
             },
             error: function(error) {
                 console.log(error);
             }
         });
     });
-
-    // Detecta cuando se cierra un modal y muestra otro si es necesario
-    $('#miModal').on('hidden.bs.modal', function () {
-        // Aquí puedes mostrar otro modal si es necesario después de que se cierre este
-    });
-});
-
 //script de colores 
 $(document).ready(function () {
     // Obtén todos los elementos con el atributo data-value

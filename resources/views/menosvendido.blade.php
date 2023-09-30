@@ -9,14 +9,6 @@
 <head>
     <title>Productos Menos vendidos</title>
     <link rel="stylesheet" href="/css/tablas.css">
-    <link
-    href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
-    rel="stylesheet"
-    type="text/css"
-  />
-   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 </head>
 <body>
     <button>
@@ -40,38 +32,5 @@
             @endforeach
         </tbody>
     </table>
-     <!-- Script que controla el modal -->
-<script>
-    $(document).ready(function() {
-        $('.abrir-modal').click(function(e) {
-            e.preventDefault();
-
-            // Cierra cualquier modal abierto
-            $('.modal').modal('hide');
-
-            // Obtiene la URL AJAX del atributo de datos
-            var url = $(this).data('ajax-url');
-
-            // Realiza una solicitud AJAX GET para obtener el contenido
-            $.ajax({
-                url: url,
-                method: 'GET',
-                success: function(response) {
-                    // Inserta el contenido obtenido en el modal
-                    $('#miModal .modal-body').html(response);
-                    $('#miModal').modal('show');
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        });
-
-        // Detecta cuando se cierra un modal y muestra otro si es necesario
-        $('#miModal').on('hidden.bs.modal', function () {
-            // Aquí puedes mostrar otro modal si es necesario después de que se cierre este
-        });
-    });
-</script>
 </body>
 </html>

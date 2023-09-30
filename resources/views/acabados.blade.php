@@ -1,4 +1,5 @@
 <head>
+    <link rel="stylesheet" href="/css/app.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
@@ -27,10 +28,10 @@
 </div>
 
 
-<div class="tabla_explicacion_acabados text-center">
-    <button type="button" class="btn btn-danger" id="toggleButton">Ver información de colores</button>
-    <img src="{{ URL::asset('img/tabla_explicacion.jpg') }}" width="42%" height="auto" id="imagenTablaExplicacion" style="display: none;">
-</div>
+<button type="button" class="btn btn-danger" id="toggleButton">Ver información de colores</button>
+        <div class="tabla_explicacion">
+            <img src="{{ URL::asset('img/tabla_explicacion.jpg') }}" width="42%" height="auto" id="imagenTablaExplicacion" style="display: none;">
+        </div>
 
 <h1 align="center">ANAQUELES MEGASERVICIO FERRETERO</h1>
 <H2 align="center">ACABADOS</H2>

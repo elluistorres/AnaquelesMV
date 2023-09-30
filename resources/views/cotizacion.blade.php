@@ -1,6 +1,7 @@
 @foreach ($cotizaciones as $cotizacion)
 @php
             $datourl = $cotizacion->LOCALIZ;
+            $descripcion= $cotizacion->BE_DESCRIC;
         @endphp
         @endforeach
 <!DOCTYPE html>
@@ -9,18 +10,12 @@
     <meta charset="utf-8" />
 
     <title>Datos anaqueles Megaservicio Ferretero</title>
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
-      rel="stylesheet"
-      type="text/css"
-    />
-     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
   </head>
  <header>
-            <h1 align="center">Anaquel Megaservicio Ferretero</h1>
+            <h1 align="center">Anaquel Megaservicio Ferretero: @php echo $datourl; @endphp </h1>
+            <h2 align="center"> @php echo $descripcion; @endphp </h2>
  </header>
+ <body> 
  <div class="btn-group">
     <button type="button" class="dropdown-toggle"
             data-toggle="dropdown">
@@ -34,15 +29,15 @@
         <li><a href="generapdf">Ver Relación 80/20</a></li>
     </ul>
 </div>
- <body> 
+<div id="contenido-modal">
+    <div>
     <table class="table">
         <thead>
             <tr class="bg-primary">
                 <th>CÓDIGO</th>
                 <th>DESCRIPCIÓN</th>
-                <th>ANAQUEL</th>
                 <th>IMPORTE1</th>
-                <th>IMPORTE2</th>
+                <th>IVA</th>
                 <th>TOTAL</th>
             </tr>
         </thead>
@@ -51,48 +46,15 @@
                 <tr>
                     <td>{{ $cotizacion->B1_COD }}</td>
                     <td>{{ $cotizacion->B1_DESC }}</td>
-                    <td>{{ $cotizacion->LOCALIZ }}</td>
                     <td>${{ number_format($cotizacion->Importe,2) }}</td>
-                    <td>${{ number_format($cotizacion->Importe2,2) }}</td>
+                    <td>${{ number_format($cotizacion->Iva,2) }}</td>
                     <td>${{ number_format($cotizacion->Totalreal,2) }}</td>
                 </tr>
             @endforeach
             
         </tbody>
     </table>
-   <!-- Script que controla el modal -->
-<script>
-    $(document).ready(function() {
-        $('.abrir-modal').click(function(e) {
-            e.preventDefault();
-
-            // Cierra cualquier modal abierto
-            $('.modal').modal('hide');
-
-            // Obtiene la URL AJAX del atributo de datos
-            var url = $(this).data('ajax-url');
-
-            // Realiza una solicitud AJAX GET para obtener el contenido
-            $.ajax({
-                url: url,
-                method: 'GET',
-                success: function(response) {
-                    // Inserta el contenido obtenido en el modal
-                    $('#miModal .modal-body').html(response);
-                    $('#miModal').modal('show');
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        });
-
-        // Detecta cuando se cierra un modal y muestra otro si es necesario
-        $('#miModal').on('hidden.bs.modal', function () {
-            // Aquí puedes mostrar otro modal si es necesario después de que se cierre este
-        });
-    });
-</script>
-
+    </div>
+</div>
  </body>
 </html>

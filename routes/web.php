@@ -27,6 +27,7 @@ Route::get('/menosvendido/{LOCALIZ}', 'mapacontroller@menos')->name('menosvendid
 Route::get('/totalvendido/{LOCALIZ}', 'mapacontroller@total')->name('totalvendido');
 Route::get('/mostrar', 'mapacontroller@mostrar8020');
 Route::get('/generapdf', 'TestController@pdf');
+Route::get('/excel', 'Exportcontroller@exportar')->name('Excel');
 
 
 

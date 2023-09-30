@@ -12,10 +12,15 @@ class TestController extends Controller
     
 
     public function mostrarCotizacion($anaquel)
-{
-    $cotizaciones = DB::table('ANAQ.ANAQUELESMV')->where('LOCALIZ', $anaquel)->get();
-    return view('cotizacion', ['cotizaciones' => $cotizaciones]);
-}
+    {
+        $cotizaciones = DB::table('ANAQ.ANAQUELESMV')
+            ->join('SBE010', 'SBE010.BE_LOCALIZ', '=', 'ANAQ.ANAQUELESMV.LOCALIZ')
+            ->select('ANAQ.ANAQUELESMV.*', 'SBE010.*') // Selecciona las columnas necesarias
+            ->where('ANAQ.ANAQUELESMV.LOCALIZ', $anaquel)
+            ->get(); // Utiliza get() para obtener los resultados
+    
+        return view('cotizacion', ['cotizaciones' => $cotizaciones]);
+    }
 public function pdf()
 {
     // Recupera todos los registros de la tabla utilizando el modelo
