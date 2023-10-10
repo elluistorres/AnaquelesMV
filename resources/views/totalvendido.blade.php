@@ -14,7 +14,7 @@
 </head>
 <body>
     <button>
-        <a href="#" data-ajax-url="{{ route('data', ['anaquel' => $valor]) }}" class="abrir-modal">Volver a Cotizacion</a>
+        <a href="#" data-ajax-url="{{ route('data', ['anaquel' => $valor]) }}" class="abrir-modal">Volver a Cotización</a>
     </button>
     <h1 align="center">Total Vendido en Localización</h1>
 

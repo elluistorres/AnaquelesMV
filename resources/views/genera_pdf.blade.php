@@ -25,8 +25,9 @@
 .contenedor-imagen img {
     margin-left: 25%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
 }
-
-       
+th{
+    text-align: center;
+}  
     </style>
 </head>
 <body>
@@ -80,5 +81,6 @@
     </table>
     <p>Suma Total de todas la ventas de todos lo anaqueles: ${{ number_format($sumaTotal, 2) }}</p>
     </div>
+    @include('footer')
 </body>
 </html>

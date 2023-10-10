@@ -12,7 +12,7 @@ class mapacontroller extends Controller
     {
         $datosAnaquel = anaquelesmodel::leftjoin('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
         ->select('*')
-        ->Wherein("ANAQMAP.anaquel",['A1-24-A',
+        ->Wherein("ANAQMAP.anaquel",[
         'A1-24-B',
         'A1-24-C',
         'A1-24-D',
@@ -128,14 +128,14 @@ class mapacontroller extends Controller
         'A14C-56-C',
         'A15-57-A',
         'A15-57-B',
-        'A15-57-C',
+        'A15C-57-C',
         'A15-58-A',
         'A15-58-B',
         'A15C-58-C',
         'A16-59-A',
         'A16-59-B',
         'A16C-59-C',
-        'A14C-61-A',
+        'A17C-61-A',
         'A16-60-A',
         'A16-60-B',
         'A16-60-C',
@@ -166,12 +166,17 @@ class mapacontroller extends Controller
         'A19-66-F',
         'A19-66-G',
         'A19-66-H',
-        'A19E-66-I',
+        'A19-66-I',
+        'A19-66-J',
         'A20-67-A',
         'A20-67-B',
         'A20-67-C',
         'A20-67-D'])
         ->get();
+        if ($datosAnaquel->isEmpty()) {
+            // No se encontraron datos, mostrar alerta
+            return view('inicio', ['alerta' => 'Anaquel no dado de alta']);
+        }
     
         return view('inicio', ['datosAnaquel' => $datosAnaquel]);
     
@@ -475,15 +480,5 @@ public function total($LOCALIZ)
 
     return view('totalvendido', ['resultados' => $resultados]);
 }
-
-    public function mostrar8020()
-    {
-        // Realiza un INNER JOIN entre los dos modelos donde anaquel=LOCALIZ
-        $datos = anaquelesmodel::join('anaquel8020', 'anaquelesmodel.anaquel', '=', 'anaquel8020.LOCALIZ')
-            ->select('anaquelesmodel.*', 'anaquel8020.ABCANAQUEL')
-            ->get();
-
-        return view('prueba', compact('datos'));
-    }
 }
  

@@ -12,11 +12,11 @@
 </head>
 <body>
     <button>
-        <a href="#" data-ajax-url="{{ route('data', ['anaquel' => $valor]) }}" class="abrir-modal">Volver a Cotizacion</a>
+        <a href="#" data-ajax-url="{{ route('data', ['anaquel' => $valor]) }}" class="abrir-modal">Volver a Cotización</a>
     </button>
 
     <h1 align="center" >TOP 5 Productos Menos Vendidos de: @php echo $valor; @endphp</h1>
-    <table class="table">
+    <table class="table" id="menos">
         <thead>
             <tr class="menos">
                 <th>Descripción</th>

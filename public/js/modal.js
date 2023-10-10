@@ -1,37 +1,43 @@
-      
-      //script Controla el modal
+//script Controla el modal
       $(document).on('click', '.abrir-modal', function(e) {
-// Script para eliminar fondos de modal adicionales
-$('#miModal').on('hidden.bs.modal', function() {
-    $('.modal-backdrop').remove();
-});
-       // Escuchar el evento 'hidden.bs.modal' del modal
-$('#miModal').on('hidden.bs.modal', function () {
-    // Elimina el contenido del cuerpo del modal
-    $('#miModal .modal-body').empty();
-});
-
-// Evento click en el botón "Destruir Modal"
-$('#destruir-modal-btn').click(function() {
-    // Cierra el modal
-    $('#miModal').modal('hide');
-});
-   // Obtiene el modal actual
+        // Script para eliminar fondos de modal adicionales
+        $('#miModal').on('hidden.bs.modal', function() {
+            $('.modal-backdrop').remove();
+        });
+    
+        // Escuchar el evento 'hidden.bs.modal' del modal
+        $('#miModal').on('hidden.bs.modal', function () {
+            // Elimina el contenido del cuerpo del modal
+            $('#miModal .modal-body').empty();
+        });
+    
+        // Evento click en el botón "Destruir Modal"
+        $('#destruir-modal-btn').click(function() {
+            // Cierra el modal
+            $('#miModal').modal('hide');
+        });
+    
+        // Obtiene el modal actual
         var modal = $('#miModal');
-
+    
         // Desvincula los eventos anteriores del modal
         modal.off('show.bs.modal');
-
+    
         // Obtiene la URL AJAX del atributo de datos
         var url = $(this).data('ajax-url');
-
+    
         // Realiza una solicitud AJAX GET para obtener el contenido
         $.ajax({
             url: url,
             method: 'GET',
             success: function(response) {
-                // Inserta el contenido obtenido en el modal
-                modal.find('.modal-body').html(response);
+                // Verifica si la respuesta contiene el mensaje de alerta
+                if (response.mensaje === 'Anaquel no dado de alta') {
+                    modal.find('.modal-body').html('<p>' + response.mensaje + '</p>');
+                } else {
+                    // Inserta el contenido obtenido en el modal
+                    modal.find('.modal-body').html(response);
+                }
                 modal.modal('show');
             },
             error: function(error) {
@@ -39,6 +45,7 @@ $('#destruir-modal-btn').click(function() {
             }
         });
     });
+    
 //script de colores 
 $(document).ready(function () {
     // Obtén todos los elementos con el atributo data-value
@@ -86,3 +93,5 @@ $(document).ready(function () {
         }
         imagenVisible = !imagenVisible; // Cambiar el estado de visibilidad
     });
+
+  

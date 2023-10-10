@@ -24,3 +24,11 @@
             padding: 10px 20px;
             font-size: 18px;
 }
+.contenedor{
+   width: 100%; /* Establece el ancho deseado del div contenedor, podría ser un porcentaje o un valor fijo */
+text-align: center; /* Alinea el contenido en el centro horizontal */
+}
+.contenedor-imagen img {
+   margin-left: 25%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
+}  
+ 
