@@ -18,7 +18,7 @@
     </button>
     <h1 align="center">Total Vendido en Localización</h1>
 
-    <table class="table">
+    <table class="table" id="total">
         <thead>
             <tr class="total">
                 <th>Localización</th>

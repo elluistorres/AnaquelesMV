@@ -1,34 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="stylesheet" href="/css/8020tabla.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <style>
-        .contenedor{
-            width: 100%; /* Establece el ancho deseado del div contenedor, podría ser un porcentaje o un valor fijo */
-    text-align: center; /* Alinea el contenido en el centro horizontal */
-        }
-        .tabla {
-    width: 40%; /* Establece el ancho deseado para la tabla, ajusta según tus necesidades */
-    margin: 0 auto; /* Centra la tabla horizontalmente en el div */
-    font-family: sans-serif; /* Define la fuente de texto (opcional) */
-    border: #000000 1px solid; /* Agrega un borde (opcional) */
-    background-color:#ffffff; /* Agrega un fondo (opcional) */
-}
-        td {
-  border: black 1px solid;
-}
-.contenedor-imagen img {
-    margin-left: 25%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
-}
-th{
-    text-align: center;
-}  
-    </style>
 </head>
 <body>
     <div class="text-center">   
@@ -79,7 +58,7 @@ th{
             @endforeach
         </tbody>
     </table>
-    <p>Suma Total de todas la ventas de todos lo anaqueles: ${{ number_format($sumaTotal, 2) }}</p>
+    <p>Suma Total de todas la ventas de todos los anaqueles: ${{ number_format($sumaTotal, 2) }}</p>
     </div>
     @include('footer')
 </body>

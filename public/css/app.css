@@ -31,4 +31,8 @@ text-align: center; /* Alinea el contenido en el centro horizontal */
 .contenedor-imagen img {
    margin-left: 25%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
 }  
+
+.boton{
+   margin-right: 5%;
+}
  

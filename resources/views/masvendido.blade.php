@@ -15,7 +15,7 @@
     </button>
     <h1 align="center" >TOP 5 Productos Más Vendidos de: @php echo $valor; @endphp</h1>
     <div id="tablacontainer">
-    <table class="table">
+    <table class="table" id="mas">
         <thead>
             <tr class="mas">
                 <th>Descripción</th>
