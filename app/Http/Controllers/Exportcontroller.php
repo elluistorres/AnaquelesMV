@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -8,7 +9,7 @@ use App\anaqueles8020model;
 
 class Exportcontroller extends Controller
 {
-    public function exportar8020()
+    public function exportar()
     {
         // Obtén los datos de tu modelo anaqueles8020model
         $data = anaqueles8020model::all();
@@ -32,7 +33,7 @@ class Exportcontroller extends Controller
             });
         })->export('xlsx'); // Formato de exportación
     
-        return redirect()->route('/excel8020'); // Redirige de nuevo a la vista
+        return redirect()->route('/generapdf'); // Redirige de nuevo a la vista
     } 
 //Exportacion de cotización
 public function exportarcotizacion($LOCALIZ)

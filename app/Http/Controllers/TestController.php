@@ -21,7 +21,7 @@ class TestController extends Controller
     
         return view('cotizacion', ['cotizaciones' => $cotizaciones]);
     }
-public function total8020()
+public function pdf()
 {
     // Recupera todos los registros de la tabla utilizando el modelo
     $resultados = Anaqueles8020Model::all();
@@ -31,7 +31,7 @@ public function total8020()
         ->first();
 
     // Pasa los resultados y la suma total a la vista
-    return view('excel8020', ['resultados' => $resultados, 'sumaTotal' => $sumaTotal->suma_totalvenanaquel]);
+    return view('genera_pdf', ['resultados' => $resultados, 'sumaTotal' => $sumaTotal->suma_totalvenanaquel]);
 }
 
 

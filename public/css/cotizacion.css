@@ -33,12 +33,9 @@
   #menu{
      position: relative;
  }
-/*  #move th {
-     position: sticky;
-     top: 0;
-     z-index: 1;
+  #move th {
      background-color: cadetblue;
- } fijamiento de encabezados de tablas*/
+ }
  
  td {
   border: black 1px solid;

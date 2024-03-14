@@ -15,15 +15,15 @@
     <h4 class="text-uppercase mb-4 font-weight-bold text-primary">Diseño y Programación.</h4>
     <hr class="mb-4">
     <p>
-        <li class="fas fa-phone me-3"></li> +52 7442462355
-    </p>
-    <!--<p>
         <li class="fas fa-home me-3"></li> Mexico, Acapulco Guerrero 39350
     </p>
     <p>
         <li class="fas fa-envelope me-3"></li> zazuke2209@gmail.com
     </p>
-    -->
+
+    <p>
+        <li class="fas fa-phone me-3"></li> +52 7442462355
+    </p>
 </div>
 <div class="text-center">
 <ul class="list-unstyled list-inline">

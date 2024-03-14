@@ -2,15 +2,9 @@
 .table th {
     color: white;
 }
-td {
-    border: black 1px solid;
-    }
 .mas{
      background-color: #55FD0C;
 }
-#mas th{
-    color: rgb(0, 0, 0);
-    }
 
 .menos{
     background-color: #fd0c0c;
@@ -22,6 +16,3 @@ td {
 .total{
     background-color: #0cfde9;
 }
-#total th{
-    color: rgb(0, 0, 0);
-    }
