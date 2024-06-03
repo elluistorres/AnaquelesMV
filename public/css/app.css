@@ -29,6 +29,21 @@
 text-align: center; /* Alinea el contenido en el centro horizontal */
 }
 .contenedor-imagen img {
-   margin-left: 25%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
+   margin-left: 35%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
 }  
  
+/* Menu dezplegable css*/
+.dropdown-container {
+   width: 70%; /* Establece el ancho del contenedor en un 80% del ancho del padre */
+   margin: 0 auto; /* Centra el contenedor horizontalmente */
+}
+
+   .dropdown {
+       display: inline-block; /* Para que el botón y el menú desplegable estén en línea */
+       position: relative; /* Establece una posición relativa para poder posicionar el menú desplegable */
+   }
+   
+   .dropdown-menu:focus {
+       display: block; /* Muestra el menú desplegable cuando se enfoca el botón o el menú */
+   }
+   

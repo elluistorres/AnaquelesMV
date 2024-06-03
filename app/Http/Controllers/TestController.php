@@ -21,6 +21,7 @@ class TestController extends Controller
     
         return view('cotizacion', ['cotizaciones' => $cotizaciones]);
     }
+    
 public function pdf()
 {
     // Recupera todos los registros de la tabla utilizando el modelo
@@ -33,7 +34,4 @@ public function pdf()
     // Pasa los resultados y la suma total a la vista
     return view('genera_pdf', ['resultados' => $resultados, 'sumaTotal' => $sumaTotal->suma_totalvenanaquel]);
 }
-
-
-
 }

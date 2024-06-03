@@ -10,13 +10,6 @@
             // Elimina el contenido del cuerpo del modal
             $('#miModal .modal-body').empty();
         });
-    
-        // Evento click en el botón "Destruir Modal"
-        $('#destruir-modal-btn').click(function() {
-            // Cierra el modal
-            $('#miModal').modal('hide');
-        });
-    
         // Obtiene el modal actual
         var modal = $('#miModal');
     

@@ -18,7 +18,7 @@
         <li class="fas fa-home me-3"></li> Mexico, Acapulco Guerrero 39350
     </p>
     <p>
-        <li class="fas fa-envelope me-3"></li> zazuke2209@gmail.com
+        <li class="fas fa-envelope me-3"></li> luiscronos2209@gmail.com
     </p>
 
     <p>

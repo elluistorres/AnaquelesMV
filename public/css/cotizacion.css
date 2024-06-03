@@ -1,3 +1,4 @@
+
  /*AJUSTE MENU DESPLEGABEL*/
  .dropdown {
     position: relative;
@@ -35,9 +36,24 @@
  }
   #move th {
      background-color: cadetblue;
- }
- 
- td {
-  border: black 1px solid;
   }
   
+  /*tabala responsiva*/
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        @media only screen and (max-width: 600px) {
+            /* Estilos para dispositivos móviles */
+            th, td {
+                font-size: 12px;
+            }
+        }

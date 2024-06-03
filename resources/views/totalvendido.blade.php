@@ -16,7 +16,7 @@
     <button>
         <a href="#" data-ajax-url="{{ route('data', ['anaquel' => $valor]) }}" class="abrir-modal">Volver a Cotización</a>
     </button>
-    <h1 align="center">Total Vendido en Localización</h1>
+    <h1 align="center">Total Vendido en Localización: @php echo $valor; @endphp</h1>
 
     <table class="table">
         <thead>
