@@ -1,0 +1,20 @@
+.contenedor{
+    width: 100%; /* Establece el ancho deseado del div contenedor, podría ser un porcentaje o un valor fijo */
+text-align: center; /* Alinea el contenido en el centro horizontal */
+}
+.tabla {
+width: 40%; /* Establece el ancho deseado para la tabla, ajusta según tus necesidades */
+margin: 0 auto; /* Centra la tabla horizontalmente en el div */
+font-family: sans-serif; /* Define la fuente de texto (opcional) */
+border: #000000 1px solid; /* Agrega un borde (opcional) */
+background-color:#ffffff; /* Agrega un fondo (opcional) */
+}
+td {
+border: black 1px solid;
+}
+.contenedor-imagen img {
+margin-left: 25%; /* Ajusta el valor según la cantidad de desplazamiento deseada */
+}
+th{
+text-align: center;
+}  

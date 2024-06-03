@@ -1,0 +1,21 @@
+
+.table th {
+    color: white;
+}
+.mas{
+     background-color: #55FD0C;
+}
+
+.menos{
+    background-color: #fd0c0c;
+}
+#menos th{
+    color: white;
+    }
+
+.total{
+    background-color:#01B6A8;
+}
+td {
+    border: black 1px solid;
+    }

@@ -1,49 +1,41 @@
 @foreach ($cotizaciones as $cotizacion)
 @php
             $datourl = $cotizacion->LOCALIZ;
+            $descripcion= $cotizacion->BE_DESCRIC;
         @endphp
         @endforeach
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8" />
-
     <title>Datos anaqueles Megaservicio Ferretero</title>
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
-      rel="stylesheet"
-      type="text/css"
-    />
-     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="/css/cotizacion.css">
   </head>
  <header>
-            <h1 align="center">Anaquel Megaservicio Ferretero</h1>
+            <h1 align="center">Anaquel Megaservicio Ferretero: @php echo $datourl; @endphp </h1>
+            <h2 align="center"> @php echo $descripcion; @endphp </h2>
  </header>
- <div class="btn-group">
-    <button type="button" class="dropdown-toggle"
-            data-toggle="dropdown">
-        Ver más acciones <span class="caret"></span>
-    </button>
-
-    <ul class="dropdown-menu" role="menu">
-        <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos mas vendidos #1</a></li>
-        <li><a href="#" data-ajax-url="{{ route('menosvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver los productos menos vendidos #2</a></li>
-        <li><a href="#" data-ajax-url="{{ route('totalvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal">Ver total vendido #3</a></li>
-        <li><a href="generapdf">Ver Relación 80/20</li>
-    </ul>
-</div>
  <body> 
-    <table class="table">
+    <div class="dropdown">
+        <button id="dropdown-btn" class="dropdown-btn">Ver más acciones &#9660;</button>
+        <ul id="dropdown-menu" class="dropdown-menu">
+          <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-sack-dollar"></i> Ver los productos más vendidos #1</a></li>
+          <li><a href="#" data-ajax-url="{{ route('menosvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-coins"></i>  Ver los productos menos vendidos #2</a></li>
+          <li><a href="#" data-ajax-url="{{ route('totalvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-money-bills"></i>  Ver total vendido #3</a></li>
+          <li><a href="{{ route('cotiexcel', ['LOCALIZ' => $datourl]) }}"><i class="fa-regular fa-file-excel"></i>  Descargar Anaquel #4</a></li>
+          <li><a href="excel8020"><i class="fa-solid fa-clipboard-question"></i>  Ver Relación 80/20</a></li>
+        </ul>
+      </div>      
+<div id="contenido-modal">
+
+    <table id="move">
         <thead>
-            <tr class="bg-primary">
+            <tr>
                 <th>CÓDIGO</th>
                 <th>DESCRIPCIÓN</th>
-                <th>ANAQUEL</th>
-                <th>IMPORTE1</th>
-                <th>IMPORTE2</th>
-                <th>TOTAL</th>
+                <th>IMPORTE</th>
+                <th>IVA</th>
+                <th data-sort="float"><a href="#" style="text-decoration:none" COLOR="red">TOTAL</a></th>
             </tr>
         </thead>
         <tbody>
@@ -51,48 +43,15 @@
                 <tr>
                     <td>{{ $cotizacion->B1_COD }}</td>
                     <td>{{ $cotizacion->B1_DESC }}</td>
-                    <td>{{ $cotizacion->LOCALIZ }}</td>
                     <td>${{ number_format($cotizacion->Importe,2) }}</td>
-                    <td>${{ number_format($cotizacion->Importe2,2) }}</td>
+                    <td>${{ number_format($cotizacion->Iva,2) }}</td>
                     <td>${{ number_format($cotizacion->Totalreal,2) }}</td>
                 </tr>
             @endforeach
-            
         </tbody>
     </table>
-   <!-- Script que controla el modal -->
-<script>
-    $(document).ready(function() {
-        $('.abrir-modal').click(function(e) {
-            e.preventDefault();
-
-            // Cierra cualquier modal abierto
-            $('.modal').modal('hide');
-
-            // Obtiene la URL AJAX del atributo de datos
-            var url = $(this).data('ajax-url');
-
-            // Realiza una solicitud AJAX GET para obtener el contenido
-            $.ajax({
-                url: url,
-                method: 'GET',
-                success: function(response) {
-                    // Inserta el contenido obtenido en el modal
-                    $('#miModal .modal-body').html(response);
-                    $('#miModal').modal('show');
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        });
-
-        // Detecta cuando se cierra un modal y muestra otro si es necesario
-        $('#miModal').on('hidden.bs.modal', function () {
-            // Aquí puedes mostrar otro modal si es necesario después de que se cierre este
-        });
-    });
-</script>
-
+    </div>
+    <script src="/js/ordenprecio.js"></script>
+    <script src="/js/menu.js"></script>
  </body>
 </html>
