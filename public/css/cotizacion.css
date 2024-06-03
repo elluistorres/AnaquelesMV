@@ -1,0 +1,59 @@
+
+ /*AJUSTE MENU DESPLEGABEL*/
+ .dropdown {
+    position: relative;
+     z-index: 2; /* Asegúrate de que el menú desplegable tenga un valor de z-index mayor */
+  }
+  
+  .dropdown-btn {
+    background-color: #f1f1f1;
+    border: none;
+    color: #333;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  
+  .dropdown-menu li {
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+  
+  .dropdown-menu li:hover {
+    background-color: #f1f1f1;
+  }
+  #menu{
+     position: relative;
+ }
+  #move th {
+     background-color: cadetblue;
+  }
+  
+  /*tabala responsiva*/
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        @media only screen and (max-width: 600px) {
+            /* Estilos para dispositivos móviles */
+            th, td {
+                font-size: 12px;
+            }
+        }

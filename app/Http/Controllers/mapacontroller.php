@@ -12,7 +12,7 @@ class mapacontroller extends Controller
     {
         $datosAnaquel = anaquelesmodel::leftjoin('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
         ->select('*')
-        ->Wherein("ANAQMAP.anaquel",['A1-24-A',
+        ->Wherein("ANAQMAP.anaquel",[
         'A1-24-B',
         'A1-24-C',
         'A1-24-D',
@@ -128,14 +128,14 @@ class mapacontroller extends Controller
         'A14C-56-C',
         'A15-57-A',
         'A15-57-B',
-        'A15-57-C',
+        'A15C-57-C',
         'A15-58-A',
         'A15-58-B',
         'A15C-58-C',
         'A16-59-A',
         'A16-59-B',
         'A16C-59-C',
-        'A14C-61-A',
+        'A17C-61-A',
         'A16-60-A',
         'A16-60-B',
         'A16-60-C',
@@ -166,12 +166,17 @@ class mapacontroller extends Controller
         'A19-66-F',
         'A19-66-G',
         'A19-66-H',
-        'A19E-66-I',
+        'A19-66-I',
+        'A19-66-J',
         'A20-67-A',
         'A20-67-B',
         'A20-67-C',
         'A20-67-D'])
         ->get();
+        if ($datosAnaquel->isEmpty()) {
+            // No se encontraron datos, mostrar alerta
+            return view('inicio', ['alerta' => 'Anaquel no dado de alta']);
+        }
     
         return view('inicio', ['datosAnaquel' => $datosAnaquel]);
     
@@ -267,178 +272,9 @@ class mapacontroller extends Controller
         return view('acabados', ['datosacabados' => $datosacabados]);
     }
      /* ------------------TOP MAS VENDIDOS-------------------------*/
-     public function topvendido()
-{
-    $resultados = DB::table('ANAQ.ANAQUELESMV')
-        ->whereIn('LOCALIZ', ['A1-24-A',
-        'A1-24-B',
-        'A1-24-C',
-        'A1-24-D',
-        'A1-25-B',
-        'A1-25-C',
-        'A2-26-A',
-        'A2-26-B',
-        'A1C-25-A',
-        'A1C-25-D',
-        'A3-29-B',
-        'A3-29-A',
-        'A2C-28-A',
-        'A2-27-A',
-        'A2-27-B',
-        'A3-30-A',
-        'A3-30-D',
-        'A3-30-B',
-        'A3C-30-C',
-        'AC-40-C',
-        'ACI-40-A',
-        'ACI-40-B',
-        'A3-31-A',
-        'A3-31-B',
-        'A3-31-C',
-        'A3-31-D',
-        'A3CE-31-E',
-        'A3C-31-F',
-        'A4-32-A',
-        'A4-32-B',
-        'A4-32-C',
-        'A4-32-D',
-        'A4-32-E',
-        'A4-32-F',
-        'A4C-32-G',
-        'A4-33-B',
-        'A4-33-C',
-        'A4CI-33-D',
-        'A4V-33-A',
-        'A5-34-A',
-        'A5-34-B',
-        'A5-34-C',
-        'A5C-34-D',
-        'A5-35-B',
-        'A5-35-D',
-        'A5C-35-E',
-        'A5C-35-F',
-        'A5E-35-C',
-        'ACC-39-A',
-        'AC-39-B',
-        'AC-39-C',
-        'AM-37-A',
-        'AM-37-B',
-        'AM-37-C',
-        'AMC-38-D',
-        'AM-36-A',
-        'AMV-36-B',
-        'AMV-36-C',
-        'AMV-36-D',
-        'A5E-35-A',
-        'A6-41-B',
-        'A6-41-A',
-        'A6-42-A',
-        'A6-42-B',
-        'A6-42-C',
-        'A6-42-D',
-        'A13-55-A',
-        'A6-43-B',
-        'A6-43-C',
-        'A6C-43-A',
-        'A6C-43-D',
-        'A7-44-A',
-        'A7-44-B',
-        'A7-45-B',
-        'A7-45-C',
-        'A7C-45-A',
-        'A7C-45-D',
-        'A8-46-A',
-        'A8-46-B',
-        'A5C-47-D',
-        'A8-47-B',
-        'A8-47-C',
-        'A8C-47-A',
-        'A9-48-A',
-        'A9-48-B',
-        'A10-50-B',
-        'A10-50-C',
-        'A10C-50-A',
-        'A10C-50-D',
-        'A9-49-A',
-        'A9-49-B',
-        'A10-51-A',
-        'A10-51-B',
-        'A11-52-B',
-        'A11-52-C',
-        'A11C-52-A',
-        'A11C-52-D',
-        'A11-53-A',
-        'A11-53-B',
-        'A12-54-B',
-        'A12-54-C',
-        'A12C-54-A',
-        'A12CV-54-D',
-        'A13-55-A',
-        'A13-55-F',
-        'A13-55-G',
-        'A13-55-H',
-        'A13B-55-E',
-        'A13E-55-C',
-        'A13E-55-D',
-        'A13-55-I',
-        'A14-56-A',
-        'A14-56-B',
-        'A14C-56-C',
-        'A15-57-A',
-        'A15-57-B',
-        'A15-57-C',
-        'A15-58-A',
-        'A15-58-B',
-        'A15C-58-C',
-        'A16-59-A',
-        'A16-59-B',
-        'A16C-59-C',
-        'A14C-61-A',
-        'A16-60-A',
-        'A16-60-B',
-        'A16-60-C',
-        'A17-61-B',
-        'A17-61-C',
-        'A17-61-D',
-        'A17C-61-E',
-        'A17-62-A',
-        'A17-62-B',
-        'A17-62-C',
-        'A18-63-B',
-        'A18-63-C',
-        'A18-63-D',
-        'A18C-63-A',
-        'A18C-63-E',
-        'A18-64-A',
-        'A18-64-B',
-        'A18-64-C',
-        'A19-65-B',
-        'A19-65-C',
-        'A19-65-D',
-        'A19C-65-A',
-        'A19CE-65-E',
-        'A19-66-B',
-        'A19-66-C',
-        'A19-66-D',
-        'A19-66-E',
-        'A19-66-F',
-        'A19-66-G',
-        'A19-66-H',
-        'A19E-66-I',
-        'A20-67-A',
-        'A20-67-B',
-        'A20-67-C',
-        'A20-67-D'])
-        ->select('LOCALIZ', DB::raw('SUM(Totalreal) as totalvendido'))
-        ->groupBy('LOCALIZ')
-        ->orderByDesc('totalvendido')
-        ->take(10)
-        ->get();
 
-    return view('masvendido', ['resultados' => $resultados]);
-}
 /*----------mas vendidos---------------------*/
-public function index($LOCALIZ)
+public function masven($LOCALIZ)
 {
     $resultados = DB::table('ANAQ.ANAQUELESMV')
         ->select('B1_DESC', 'Totalreal','LOCALIZ')
@@ -475,15 +311,5 @@ public function total($LOCALIZ)
 
     return view('totalvendido', ['resultados' => $resultados]);
 }
-
-    public function mostrar8020()
-    {
-        // Realiza un INNER JOIN entre los dos modelos donde anaquel=LOCALIZ
-        $datos = anaquelesmodel::join('anaquel8020', 'anaquelesmodel.anaquel', '=', 'anaquel8020.LOCALIZ')
-            ->select('anaquelesmodel.*', 'anaquel8020.ABCANAQUEL')
-            ->get();
-
-        return view('prueba', compact('datos'));
-    }
 }
  
