@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Excel;
 use App\anaqueles8020model;
+use App\anaq_topmodel;
 
 
 class Exportcontroller extends Controller
@@ -38,17 +40,43 @@ class Exportcontroller extends Controller
 //Exportacion de cotización
 public function exportarcotizacion($LOCALIZ)
 {
-    // Obtiene los datos de la cotización
-    $cotizacion = DB::table('ANAQ.ANAQUELESMV')
-        ->select('B1_COD', 'B1_DESC', 'B1_UM', 'B1_DEPARTAMENTO', 'LOCALIZ', 'Cantidad', 'Costo', 'Importe', 'Iva', 'Totalreal')
-        ->where('LOCALIZ', $LOCALIZ)
+    // Obtiene los datos de la cotización con INNER JOIN y filtros adicionales
+    $cotizacion = DB::table('ANAQ.ANAQUELESMV AS A')
+        ->join('DA1010 AS B', 'B.DA1_CODPRO', '=', 'A.B1_COD') // Relación con DA1010
+        ->join('SB2010 AS C', 'C.B2_COD', '=', 'A.B1_COD') // Relación con SB2010
+        ->join('SB1010 AS D', 'D.B1_COD', '=', 'C.B2_COD') // Relación con SB1010
+        ->select(
+            'A.B1_COD', 
+            'A.B1_DESC', 
+            'A.B1_UM', 
+            'A.B1_DEPARTAMENTO', 
+            'A.LOCALIZ', 
+            'A.Cantidad', 
+            'A.Costo', 
+            'A.Importe', 
+            'A.Iva', 
+            'A.Totalreal',
+            'B.DA1_PRCVEN', // Precio de venta
+            'C.B2_QATU',    // Cantidad actual
+            'D.B1_MSBLQL'   // Código de bloqueo
+        )
+        ->where('A.LOCALIZ', $LOCALIZ) // Filtra por localización
+        ->where('B.DA1_CODTAB', 'L2') // Filtra por DA1_CODTAB = 'L2'
+        ->where('D.B1_MSBLQL', '<>', '1') // Excluye productos bloqueados
+        ->where('D.D_E_L_E_T_', '<>', '*') // Excluye productos eliminados
+        ->where('C.B2_FILIAL', '05') // Filtra por filial '05'
+        ->distinct() // Asegura que los datos sean únicos
         ->get();
 
     // Crea el archivo Excel
     Excel::create('Anaqueles_Cotizacion', function($excel) use ($cotizacion) {
-        $excel->sheet('hoja1', function($sheet) use ($cotizacion) {
+        $excel->sheet('Reporte_Anaquel', function($sheet) use ($cotizacion) {
             // Define nombres de columna personalizados
-            $columnNames = ['CODIGO', 'DESCRIPCIÓN', 'UNIDAD', 'DEPARTAMENTO', 'LOCALIZ', 'CANTIDAD', 'COSTO', 'IMPORTE', 'IVA', 'TOTAL'];
+            $columnNames = [
+                'CODIGO', 'DESCRIPCIÓN', 'UNIDAD', 'DEPARTAMENTO', 'LOCALIZ', 
+                'CANTIDAD', 'COSTO', 'IMPORTE', 'IVA', 'TOTAL', 
+                'PRECIO_VENTA', 'INVENTAIO', 'BLOQUEADO'
+            ];
 
             // Agrega los nombres de columna a la hoja de cálculo
             $sheet->appendRow($columnNames);
@@ -66,6 +94,9 @@ public function exportarcotizacion($LOCALIZ)
                     $row->Importe,
                     $row->Iva,
                     $row->Totalreal,
+                    $row->DA1_PRCVEN, // Precio de venta
+                    $row->B2_QATU,    // Cantidad actual en inventario
+                    $row->B1_MSBLQL   // Estado de bloqueo
                 ]);
             }
 
@@ -74,6 +105,57 @@ public function exportarcotizacion($LOCALIZ)
         });
     })->export('xlsx'); // Formato de exportación
 
-    return redirect()->route('/'); // Redirige de nuevo a la vista
+    return redirect()->route('/'); // Redirige de nuevo a la vista principal
+}
+
+
+
+public function genexcel()
+{
+    // Recupera todos los registros de la tabla utilizando el modelo
+    $resultados = Anaqueles8020Model::all();
+
+    // Consulta la suma total de la columna totalvenanaquel
+    $sumaTotal = Anaqueles8020Model::select(DB::raw('SUM(totalvenanaquel) as suma_totalvenanaquel'))
+        ->first();
+
+    // Pasa los resultados y la suma total a la vista
+    return view('excel8020', ['resultados' => $resultados, 'sumaTotal' => $sumaTotal->suma_totalvenanaquel]);
+}
+//Crear controlador que muestre top (10) mas vendido en general
+public function masvengen15($periodo)
+{
+    // Consultar la tabla y filtrar por PERIODO
+    $productos = anaq_topmodel::where('PERIODO', $periodo)->get();
+    
+    // Retornar la vista con los resultados
+    return view('topmasvendido15', ['resultados' => $productos]);
+}
+
+//Crear controlador que muestre top (10) mas vendido en general
+public function masven6m($periodo)
+{
+    // Consultar la tabla y filtrar por PERIODO
+    $productos = anaq_topmodel::where('PERIODO', $periodo)->get();
+    
+    // Retornar la vista con los resultados
+    return view('masvengen6m', ['resultados' => $productos]);
+}
+
+public function masven1a($periodo)
+{
+    // Consultar la tabla y filtrar por PERIODO
+    $productos = anaq_topmodel::where('PERIODO', $periodo)->get();
+    
+    // Retornar la vista con los resultados
+    return view('masvengen1a', ['resultados' => $productos]);
+}
+public function masven3m($periodo)
+{
+    // Consultar la tabla y filtrar por PERIODO
+    $productos = anaq_topmodel::where('PERIODO', $periodo)->get();
+    
+    // Retornar la vista con los resultados
+    return view('masvengen3m', ['resultados' => $productos]);
 }
   }

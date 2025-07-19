@@ -31,9 +31,9 @@
         </a>
     </div>
     
-    <div class="contenedor-imagen">
+    <a href="/"><div class="contenedor-imagen">
         <img src="{{ URL::asset('img/megaservicio.png') }}" width="15%" height="auto">
-    </div>    
+    </div></a>    
     <h1 align="center">ANAQUELES 80/20</h1>
     <div class="contenedor">
     <table class="tabla">
