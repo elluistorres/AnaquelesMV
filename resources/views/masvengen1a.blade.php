@@ -1,4 +1,4 @@
-<!-- Vista blade 'topmasvendidogen.blade.php' -->
+<!-- public/resourses/views/topmasvendidogen.blade.php: top productos mas vendidos general 1 ano -->
 <!DOCTYPE html>
 <html lang="es">
 <head>

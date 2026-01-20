@@ -1,4 +1,4 @@
-<!-- Vista blade 'topmasvendidogen.blade.php' -->
+<!-- public/resourses/views/topmasvendido15.blade.php: top productos mas vendidos general 15 dias -->
 <!DOCTYPE html>
 <html lang="es">
 <head>

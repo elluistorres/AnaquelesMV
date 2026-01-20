@@ -5,9 +5,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\anaquel8020;
 
+// app/Http/Controllers/mapacontroller.php: controla vistas de mapa y tops por anaquel
 class mapacontroller extends Controller
 {
       /* ------------------MAPEO DE AUTOSERVICIO-------------------------*/
+    // Muestra el mapa principal de autoservicio con poligonos SVG y datos 80/20 (ruta: /)
     public function mapa()
     {
         $datosAnaquel = anaquelesmodel::leftjoin('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
@@ -183,6 +185,7 @@ class mapacontroller extends Controller
     }
 
   /* ------------------MAPEO DE ACABADOS-------------------------*/
+    // Muestra el mapa dedicado al departamento de acabados (ruta: /acabados)
     public function acabados()
     {
         $datosacabados = anaquelesmodel::leftjoin('ANAQUELES8020', 'ANAQUELES8020.LOCALIZ', '=', 'ANAQMAP.anaquel')
@@ -251,7 +254,7 @@ class mapacontroller extends Controller
 'AC-39-D',
 'AAE-79-P',
 'AAE-79-O',
-'AAE-79-Ñ',
+'AAE-79-Ç',
 'AAE-79-N',
 'AAE-79-M',
 'AAE-79-LL',
@@ -274,6 +277,7 @@ class mapacontroller extends Controller
      /* ------------------TOP MAS VENDIDOS-------------------------*/
 
 /*----------mas vendidos---------------------*/
+// Devuelve los 5 productos mas vendidos para un anaquel (ruta: /masvendido/{LOCALIZ})
 public function masven($LOCALIZ)
 {
     $resultados = DB::table('ANAQ.ANAQUELESMV')
@@ -286,12 +290,13 @@ public function masven($LOCALIZ)
     return view('masvendido', ['resultados' => $resultados, 'LOCALIZ' => $LOCALIZ]);
 }
 /*----------menos vendidos---------------------*/
+// Devuelve los 5 productos menos vendidos para un anaquel (ruta: /menosvendido/{LOCALIZ})
 public function menos($LOCALIZ)
 {
     $resultados = DB::table('ANAQ.ANAQUELESMV')
         ->select('B1_DESC', 'Totalreal', 'LOCALIZ')
         ->where('LOCALIZ', $LOCALIZ)
-        ->orderBy('Totalreal', 'asc') // Corrección aquí
+        ->orderBy('Totalreal', 'asc') // Correccion aquI
         ->take(5)
         ->get();
 
@@ -300,7 +305,8 @@ public function menos($LOCALIZ)
 
 public function total($LOCALIZ)
 {
-    // Convierte la variable $LOCALIZ en un array (por ejemplo, si se envía como una lista separada por comas en la URL)
+    // Calcula el total vendido para uno o varios anaqueles (ruta: /totalvendido/{LOCALIZ})
+    // Convierte la variable $LOCALIZ en un array (por ejemplo, si se envia como una lista separada por comas en la URL)
     $localizaciones = explode(',', $LOCALIZ);
 
     $resultados = DB::table('ANAQ.ANAQUELESMV')

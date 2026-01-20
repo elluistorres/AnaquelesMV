@@ -1,3 +1,6 @@
+<!--public/resourses/views/inicio.blade.php-->
+
+<!-- Index principal que muestra mapa de autoservicio y accesos a reportes -->
 <!DOCTYPE html>
 <html>
   <head>
@@ -29,7 +32,7 @@
                  
               </div>
               <div class="modal-body"  class="modal-dialog modal-lg" role="document">
-                  <!-- Contenido del modal, que podría ser cargado dinámicamente por AJAX -->
+                  <!-- Contenido del modal, que podria ser cargado dinamicamente por AJAX -->
               </div>
               <div class="modal-footer">
                   <button id="destruir-modal-btn" type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
@@ -37,11 +40,12 @@
           </div>
       </div>
   </div>
-  <br><button type="button" class="btn btn-danger" id="toggleButton">Ver información de colores</button>
+  <!-- Boton que alterna la leyenda de colores del esquema 80/20 -->
+  <br><button type="button" class="btn btn-danger" id="toggleButton">Ver informacion de colores</button>
   <div class="tabla_explicacion">
       <img src="{{ URL::asset('img/tabla_explicacion.jpg') }}" width="42%" height="auto" id="imagenTablaExplicacion" style="display: none;">
   </div>
-        <h1 align="center">ANAQUELES MEGASERVICIO FERRETERO</h1>
+        <h1 align="center">ANAQUELES MEGA SERVICIO FERRETERO</h1>
         <H2 align="center">AUTOSERVICIO</H2>
         
 <!-- Menu de mas vendidos en general --->
@@ -50,20 +54,23 @@
     <div class="dropdown">
         <button id="dropdown-btn" class="dropdown-btn"><i class="fa-solid fa-gears"></i> Acciones extra</button>
         <ul id="dropdown-menu" class="dropdown-menu">
-        <li><a href="{{ route('masgeneral', ['periodo' => 15]) }}"><i class="fa-solid fa-calendar-days"></i> Ver los productos más vendidos (15 DÍAS) #1</a></li>
-        <li><a href="{{ route('topmas3m', ['periodo' => '3M']) }}"><i class="fa-solid fa-calendar-days"></i>  Ver los productos más vendidos (3 MESES) #3</a></li>
-            <li><a href="{{ route('topmas6m', ['periodo' => '6M']) }}"><i class="fa-solid fa-calendar-days"></i></i>  Ver los productos más vendidos (6 MESES) #2</a></li>
-            <li><a href="{{ route('topmas1a', ['periodo' => '1A']) }}"><i class="fa-solid fa-calendar-days"></i>  Ver los productos más vendidos (1 AÑO) #3</a></li>
+            <!-- Lista de accesos a vistas de ranking: cada opcion muestra un top de mas vendidos por periodo -->
+        <li><a href="{{ route('masgeneral', ['periodo' => '15']) }}"><i class="fa-solid fa-calendar-days"></i> Ver los productos mas vendidos (15 DIAS) #1</a></li>
+        <li><a href="{{ route('topmas3m', ['periodo' => '3M']) }}"><i class="fa-solid fa-calendar-days"></i>  Ver los productos mas vendidos (3 MESES) #3</a></li>
+            <li><a href="{{ route('topmas6m', ['periodo' => '6M']) }}"><i class="fa-solid fa-calendar-days"></i></i>  Ver los productos mas vendidos (6 MESES) #2</a></li>
+            <li><a href="{{ route('topmas1a', ['periodo' => '1A']) }}"><i class="fa-solid fa-calendar-days"></i>  Ver los productos mas vendidos (1 ANO) #3</a></li>
         </ul>
     </div>
 </div>
    
     <!-- Mapa Contenido SVG e imagen de anaqueles -->  
+    <!-- Mapa principal de autoservicio; cada poligono abre modal con cotizacion del anaquel -->
     <div class="justify-content-center">
         <div class="col-6 text-center" style="position: relative;">
           <img src="{{ URL::asset('img/autoservicio2.jpg') }}" alt="..." width="100%" height="auto">
           <svg width="100%" height="100%" viewBox="0 0 1080 1080" style="position: absolute; top: 0; left: 0;">
             @foreach ($datosAnaquel as $anaquel)
+            <!-- Link que dispara modal y carga cotizacion via ruta 'data' segun anaquel seleccionado -->
             <a href="#" data-toggle="modal" data-target="#miModal" data-ajax-url="{{ route('data', ['anaquel' => $anaquel->anaquel]) }}" class="abrir-modal">
                 <polygon
          class="item" id="{{ $anaquel->ABCANAQUEL }}" data-value="{{ $anaquel->ABCANAQUEL }}"
@@ -78,7 +85,7 @@
           >{{ $anaquel->anaquel }}</tspan></text></a>
           @endforeach
 
-           <!--Unico poligono perteneciente a Acabados para hacer referencia con el link-->
+           <!--Unico poligono perteneciente a Acabados para hacer referencia con el link; abre mapa especifico de acabados-->
           <a href="acabados">
           <polygon
           id="acabados"

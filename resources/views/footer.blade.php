@@ -1,3 +1,5 @@
+<!--public/resourses/views/footer.blade.php-->
+
 <!DOCTYPE html>
 <html lang="es">
 <head>

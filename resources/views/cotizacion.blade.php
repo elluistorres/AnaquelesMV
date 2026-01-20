@@ -1,3 +1,5 @@
+<!--public/resourses/views/cotizacion.blade.php-->
+
 @foreach ($cotizaciones as $cotizacion)
     @php
         $datourl = $cotizacion->LOCALIZ;
@@ -18,13 +20,14 @@
 </header>
 <body>
     <div class="dropdown">
-        <button id="dropdown-btn" class="dropdown-btn">Ver más acciones &#9660;</button>
+        <button id="dropdown-btn" class="dropdown-btn">Ver mas acciones &#9660;</button>
         <ul id="dropdown-menu" class="dropdown-menu">
-            <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-sack-dollar"></i> Ver los productos más vendidos #1</a></li>
+            <!-- Opciones del modal: cargan vistas de top 5, total y exportacion del anaquel actual -->
+            <li><a href="#" data-ajax-url="{{ route('masvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-sack-dollar"></i> Ver los productos mas vendidos #1</a></li>
             <li><a href="#" data-ajax-url="{{ route('menosvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-coins"></i> Ver los productos menos vendidos #2</a></li>
             <li><a href="#" data-ajax-url="{{ route('totalvendido', ['LOCALIZ' => $datourl]) }}" class="abrir-modal"><i class="fa-solid fa-money-bills"></i> Ver total vendido #3</a></li>
             <li><a href="{{ route('cotiexcel', ['LOCALIZ' => $datourl]) }}"><i class="fa-regular fa-file-excel"></i> Descargar Anaquel #4</a></li>
-            <li><a href="excel8020"><i class="fa-solid fa-clipboard-question"></i> Ver Relación 80/20</a></li>
+            <li><a href="excel8020"><i class="fa-solid fa-clipboard-question"></i> Ver Relacion 80/20</a></li>
         </ul>
     </div>
 
@@ -32,8 +35,8 @@
         <table id="move">
             <thead>
                 <tr>
-                    <th>CÓDIGO</th>
-                    <th>DESCRIPCIÓN</th>
+                    <th>CODIGO</th>
+                    <th>DESCRIPCION</th>
                     <th>PRECIO VENTA</th> <!-- Nuevo campo agregado -->
                     <th>IMPORTE</th>
                     <th>IVA</th>
@@ -44,8 +47,8 @@
             <tbody>
     @foreach ($cotizaciones as $cotizacion)
         <tr>
-            <td data-label="CÓDIGO">{{ $cotizacion->B1_COD }}</td>
-            <td data-label="DESCRIPCIÓN">{{ $cotizacion->B1_DESC }}</td>
+            <td data-label="CODIGO">{{ $cotizacion->B1_COD }}</td>
+            <td data-label="DESCRIPCION">{{ $cotizacion->B1_DESC }}</td>
             <td data-label="PRECIO VENTA">${{ number_format($cotizacion->DA1_PRCVEN, 2) }}</td>
             <td data-label="IMPORTE">${{ number_format($cotizacion->Importe, 2) }}</td>
             <td data-label="IVA">${{ number_format($cotizacion->Iva, 2) }}</td>
@@ -55,8 +58,9 @@
     @endforeach
 </tbody>
         </table>
+        <!-- Muestra la fecha de ultima actualizacion del anaquel si esta disponible -->
         @if(!empty($fecha_actualizacion))
-        <p class="actualizacion">Última actualización: {{ $fecha_actualizacion }}</p>
+        <p class="actualizacion">Ultima actualizacion: {{ $fecha_actualizacion }}</p>
     @endif
     </div>
 

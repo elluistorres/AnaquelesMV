@@ -1,4 +1,4 @@
-<!-- Vista blade 'topmasvendidogen.blade.php' -->
+<!-- public/resourses/views/masvendidogen6m.blade.php: top productos mas vendidos general 6 meses -->
 <!DOCTYPE html>
 <html lang="es">
 <head>

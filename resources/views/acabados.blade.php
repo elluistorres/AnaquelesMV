@@ -1,3 +1,4 @@
+<!--public/resourses/views/acabados.blade.php-->
 <!doctype html>
 <html lang="es">
 <head>
