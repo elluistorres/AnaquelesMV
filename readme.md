@@ -1,8 +1,21 @@
-Anaqueles MV
-Optimización de exhibición y rendimiento de productos en ferreterías mediante análisis 80/20 (Pareto) y visualización interactiva de anaqueles.
+
+## Resumen Ejecutivo
+
+Anaqueles MV es una aplicación web desarrollada para optimizar la exhibición de productos en ferreterías mediante análisis de ventas, clasificación Pareto 80/20 y visualización interactiva de anaqueles.  
+
+El sistema permite identificar productos de alta y baja rotación, apoyar decisiones de surtido para nuevas sucursales y mejorar la experiencia de compra a través de mapas SVG interactivos y reportes automatizados.
 
 Descripción
 Anaqueles MV combina programación web y análisis de marketing para identificar los anaqueles con mejores y menores ventas, aplicar Pareto 80/20 y reorganizar productos de forma estratégica. Mejora la experiencia de compra, prioriza productos para nuevas sucursales y optimiza inventario detectando alta y baja rotación.
+
+## Problema que resuelve
+
+En ferreterías con alta rotación de inventario, la mala distribución de productos en anaqueles provoca:
+- Baja visibilidad de productos clave
+- Sobrestock de artículos de baja rotación
+- Decisiones poco informadas para nuevas sucursales
+
+Anaqueles MV aborda este problema aplicando análisis Pareto 80/20 y visualización interactiva para priorizar productos estratégicos.
 
 Arquitectura
 Patrón MVC (Laravel 5.4.36).

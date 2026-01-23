@@ -38,6 +38,10 @@ class TestController extends Controller
             $fechaActualizacion = 'sin actualizar';
         }
         
+        // Si no hay datos para el anaquel, responde mensaje para el modal
+        if ($cotizaciones->isEmpty()) {
+            return response()->json(['mensaje' => 'El anaquel no ha sido llenado']);
+        }
 
         return view('cotizacion', [
             'cotizaciones' => $cotizaciones,

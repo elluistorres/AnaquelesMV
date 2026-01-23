@@ -23,18 +23,42 @@
         $.ajax({
             url: url,
             method: 'GET',
+            dataType: 'text', // recibimos texto; si es JSON lo parseamos abajo
             success: function(response) {
-                // Verifica si la respuesta contiene el mensaje de alerta
-                if (response.mensaje === 'Anaquel no dado de alta') {
+                var contenido = response;
+
+                // Si la respuesta viene vacía, muestra mensaje por defecto
+                if (!response || response.trim() === '') {
+                    modal.find('.modal-body').html('<p>El anaquel no ha sido llenado</p>');
+                    modal.modal('show');
+                    return;
+                }
+
+                // Intenta parsear JSON para detectar mensajes
+                try {
+                    var parsed = JSON.parse(response);
+                    if (parsed && parsed.mensaje) {
+                        modal.find('.modal-body').html('<p>' + parsed.mensaje + '</p>');
+                        modal.modal('show');
+                        return;
+                    }
+                } catch (e) {
+                    // No era JSON, continua y trata como HTML
+                }
+
+                // Si la respuesta es un objeto (cuando jQuery la parsea solo)
+                if (typeof response === 'object' && response.mensaje) {
                     modal.find('.modal-body').html('<p>' + response.mensaje + '</p>');
                 } else {
-                    // Inserta el contenido obtenido en el modal
-                    modal.find('.modal-body').html(response);
+                    // Inserta el contenido obtenido en el modal (HTML)
+                    modal.find('.modal-body').html(contenido);
                 }
                 modal.modal('show');
             },
             error: function(error) {
                 console.log(error);
+                modal.find('.modal-body').html('<p>El anaquel no ha sido llenado</p>');
+                modal.modal('show');
             }
         });
     });
